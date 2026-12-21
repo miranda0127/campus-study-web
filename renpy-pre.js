@@ -354,13 +354,9 @@ Module.preRun = Module.preRun || [ ];
     async function loadGameZip() {
 
         try {
-            const parts = await Promise.all(["game-part-1.bin", "game-part-2.bin", "game-part-3.bin"].map(async (url) => {
-                const part = await fetch(url);
-                if (!part.ok) throw new Error("Game download failed: " + part.status);
-                return part.blob();
-            }));
-            const archive = new Blob(parts);
-            let response = new Response(archive, {headers: {"Content-Length": String(archive.size)}});
+            const bytes = window.campusGameArchive;
+            delete window.campusGameArchive;
+            let response = new Response(bytes, {headers: {"Content-Length": String(bytes.size)}});
 
             if (!response.ok) {
                 reportError("Could not load game.zip: " + response.status + " " + response.statusText);
