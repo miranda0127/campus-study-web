@@ -1,0 +1,33 @@
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+    body { position: relative; height: 100dvh; }
+}
+
+.campus-controls {
+    position: fixed;
+    right: max(8px, env(safe-area-inset-right));
+    top: max(8px, env(safe-area-inset-top));
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: min(90vw, 410px);
+}
+
+.campus-controls button, .campus-controls span:not(:empty) {
+    color: #fff8e7;
+    background: #2d432a;
+    border: 1px solid #c9b785;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font: 15px/1.3 system-ui, sans-serif;
+}
+
+.campus-controls span:not(:empty) { flex-basis: 100%; }
