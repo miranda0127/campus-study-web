@@ -1,5 +1,5 @@
 (async function () {
-    const files = {"archive": ["boot-game-f9fc604614-01.bin", "boot-game-f9fc604614-02.bin", "boot-game-f9fc604614-03.bin", "boot-game-f9fc604614-04.bin", "boot-game-f9fc604614-05.bin", "boot-game-f9fc604614-06.bin", "boot-game-f9fc604614-07.bin", "boot-game-f9fc604614-08.bin", "boot-game-f9fc604614-09.bin", "boot-game-f9fc604614-10.bin", "boot-game-f9fc604614-11.bin", "boot-game-f9fc604614-12.bin", "boot-game-f9fc604614-13.bin", "boot-game-f9fc604614-14.bin", "boot-game-f9fc604614-15.bin", "boot-game-f9fc604614-16.bin", "boot-game-f9fc604614-17.bin", "boot-game-f9fc604614-18.bin", "boot-game-f9fc604614-19.bin", "boot-game-f9fc604614-20.bin", "boot-game-f9fc604614-21.bin", "boot-game-f9fc604614-22.bin", "boot-game-f9fc604614-23.bin", "boot-game-f9fc604614-24.bin", "boot-game-f9fc604614-25.bin", "boot-game-f9fc604614-26.bin", "boot-game-f9fc604614-27.bin", "boot-game-f9fc604614-28.bin", "boot-game-f9fc604614-29.bin", "boot-game-f9fc604614-30.bin", "boot-game-f9fc604614-31.bin", "boot-game-f9fc604614-32.bin", "boot-game-f9fc604614-33.bin", "boot-game-f9fc604614-34.bin", "boot-game-f9fc604614-35.bin", "boot-game-f9fc604614-36.bin", "boot-game-f9fc604614-37.bin", "boot-game-f9fc604614-38.bin", "boot-game-f9fc604614-39.bin", "boot-game-f9fc604614-40.bin", "boot-game-f9fc604614-41.bin", "boot-game-f9fc604614-42.bin"], "wasm": ["boot-wasm-f999416970-01.bin", "boot-wasm-f999416970-02.bin", "boot-wasm-f999416970-03.bin", "boot-wasm-f999416970-04.bin", "boot-wasm-f999416970-05.bin", "boot-wasm-f999416970-06.bin"], "data": ["boot-data-64c6dade93-01.bin", "boot-data-64c6dade93-02.bin", "boot-data-64c6dade93-03.bin", "boot-data-64c6dade93-04.bin", "boot-data-64c6dade93-05.bin", "boot-data-64c6dade93-06.bin"], "rawWasm": ["boot-wasm-raw-fef3568881-01.bin", "boot-wasm-raw-fef3568881-02.bin", "boot-wasm-raw-fef3568881-03.bin", "boot-wasm-raw-fef3568881-04.bin", "boot-wasm-raw-fef3568881-05.bin", "boot-wasm-raw-fef3568881-06.bin", "boot-wasm-raw-fef3568881-07.bin", "boot-wasm-raw-fef3568881-08.bin", "boot-wasm-raw-fef3568881-09.bin", "boot-wasm-raw-fef3568881-10.bin", "boot-wasm-raw-fef3568881-11.bin", "boot-wasm-raw-fef3568881-12.bin", "boot-wasm-raw-fef3568881-13.bin", "boot-wasm-raw-fef3568881-14.bin", "boot-wasm-raw-fef3568881-15.bin", "boot-wasm-raw-fef3568881-16.bin", "boot-wasm-raw-fef3568881-17.bin", "boot-wasm-raw-fef3568881-18.bin", "boot-wasm-raw-fef3568881-19.bin", "boot-wasm-raw-fef3568881-20.bin", "boot-wasm-raw-fef3568881-21.bin"], "rawData": ["boot-data-raw-b19ecdbe94-01.bin", "boot-data-raw-b19ecdbe94-02.bin", "boot-data-raw-b19ecdbe94-03.bin", "boot-data-raw-b19ecdbe94-04.bin", "boot-data-raw-b19ecdbe94-05.bin", "boot-data-raw-b19ecdbe94-06.bin", "boot-data-raw-b19ecdbe94-07.bin", "boot-data-raw-b19ecdbe94-08.bin", "boot-data-raw-b19ecdbe94-09.bin", "boot-data-raw-b19ecdbe94-10.bin", "boot-data-raw-b19ecdbe94-11.bin", "boot-data-raw-b19ecdbe94-12.bin", "boot-data-raw-b19ecdbe94-13.bin", "boot-data-raw-b19ecdbe94-14.bin", "boot-data-raw-b19ecdbe94-15.bin"]};
+    const files = {"archive": ["boot-game-4a131820f7-01.bin", "boot-game-4a131820f7-02.bin", "boot-game-4a131820f7-03.bin", "boot-game-4a131820f7-04.bin", "boot-game-4a131820f7-05.bin", "boot-game-4a131820f7-06.bin", "boot-game-4a131820f7-07.bin", "boot-game-4a131820f7-08.bin", "boot-game-4a131820f7-09.bin", "boot-game-4a131820f7-10.bin", "boot-game-4a131820f7-11.bin", "boot-game-4a131820f7-12.bin", "boot-game-4a131820f7-13.bin", "boot-game-4a131820f7-14.bin", "boot-game-4a131820f7-15.bin", "boot-game-4a131820f7-16.bin", "boot-game-4a131820f7-17.bin", "boot-game-4a131820f7-18.bin"], "wasm": ["boot-wasm-f999416970-01.bin", "boot-wasm-f999416970-02.bin", "boot-wasm-f999416970-03.bin", "boot-wasm-f999416970-04.bin", "boot-wasm-f999416970-05.bin", "boot-wasm-f999416970-06.bin"], "data": ["boot-data-64c6dade93-01.bin", "boot-data-64c6dade93-02.bin", "boot-data-64c6dade93-03.bin", "boot-data-64c6dade93-04.bin", "boot-data-64c6dade93-05.bin", "boot-data-64c6dade93-06.bin"], "rawWasm": ["boot-wasm-raw-fef3568881-01.bin", "boot-wasm-raw-fef3568881-02.bin", "boot-wasm-raw-fef3568881-03.bin", "boot-wasm-raw-fef3568881-04.bin", "boot-wasm-raw-fef3568881-05.bin", "boot-wasm-raw-fef3568881-06.bin", "boot-wasm-raw-fef3568881-07.bin", "boot-wasm-raw-fef3568881-08.bin", "boot-wasm-raw-fef3568881-09.bin", "boot-wasm-raw-fef3568881-10.bin", "boot-wasm-raw-fef3568881-11.bin", "boot-wasm-raw-fef3568881-12.bin", "boot-wasm-raw-fef3568881-13.bin", "boot-wasm-raw-fef3568881-14.bin", "boot-wasm-raw-fef3568881-15.bin", "boot-wasm-raw-fef3568881-16.bin", "boot-wasm-raw-fef3568881-17.bin", "boot-wasm-raw-fef3568881-18.bin", "boot-wasm-raw-fef3568881-19.bin", "boot-wasm-raw-fef3568881-20.bin", "boot-wasm-raw-fef3568881-21.bin"], "rawData": ["boot-data-raw-b19ecdbe94-01.bin", "boot-data-raw-b19ecdbe94-02.bin", "boot-data-raw-b19ecdbe94-03.bin", "boot-data-raw-b19ecdbe94-04.bin", "boot-data-raw-b19ecdbe94-05.bin", "boot-data-raw-b19ecdbe94-06.bin", "boot-data-raw-b19ecdbe94-07.bin", "boot-data-raw-b19ecdbe94-08.bin", "boot-data-raw-b19ecdbe94-09.bin", "boot-data-raw-b19ecdbe94-10.bin", "boot-data-raw-b19ecdbe94-11.bin", "boot-data-raw-b19ecdbe94-12.bin", "boot-data-raw-b19ecdbe94-13.bin", "boot-data-raw-b19ecdbe94-14.bin", "boot-data-raw-b19ecdbe94-15.bin"]};
     const progressBox = document.getElementById("statusDiv");
     const progressText = document.getElementById("statusTextDiv");
     const progressBar = document.getElementById("statusProgress");
@@ -20,7 +20,10 @@
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 40000);
             try {
-                const reply = await fetch(path, {signal: controller.signal, credentials: "omit"});
+                const reply = await fetch(path, {
+                    signal: controller.signal, credentials: "omit",
+                    cache: attempt ? "reload" : "default",
+                });
                 if (!reply.ok) throw new Error("HTTP " + reply.status);
                 const part = await reply.blob();
                 if (!part.size) throw new Error("文件为空");
@@ -44,14 +47,14 @@
         }
         update();
         async function work() {
-            while (queue.length && !failure) {
+            while (queue.length) {
                 const path = queue.shift();
                 try {
                     downloaded.set(path, await download(path));
                     completed++;
                     update();
                 } catch (error) {
-                    failure = error;
+                    failure = failure || error;
                 }
             }
         }
