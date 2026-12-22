@@ -10,25 +10,101 @@
     progressBox.append(retry);
     progressBox.classList.remove("hidden");
     const downloaded = new Map();
+    const partial = new Map();
+    let activePaths = [];
+    let lastUpdate = 0;
     const supported = () => typeof DecompressionStream === "function" &&
         typeof Blob.prototype.stream === "function";
     let useCompressed = supported();
 
+    function showProgress(force = false) {
+        const now = Date.now();
+        if (!force && now - lastUpdate < 125) return;
+        lastUpdate = now;
+        let complete = 0;
+        let bytes = 0;
+        let fraction = 0;
+        for (const path of activePaths) {
+            const done = downloaded.get(path);
+            const pending = partial.get(path);
+            if (done) {
+                complete++;
+                bytes += done.size;
+                fraction++;
+            } else if (pending) {
+                bytes += pending.bytes;
+                fraction += pending.total ? pending.bytes / pending.total : 0;
+            }
+        }
+        progressBar.value = 100 * fraction / activePaths.length;
+        progressText.textContent = bytes
+            ? "正在下载游戏 " + (bytes / 1048576).toFixed(1) + " MB（" + complete + "/" + activePaths.length + " 个文件）"
+            : "正在连接游戏资源服务器，等待首批数据…";
+    }
+
     async function download(path) {
         let reason;
+        const state = partial.get(path) || {chunks: [], bytes: 0, total: 0};
+        partial.set(path, state);
         for (let attempt = 0; attempt < 3; attempt++) {
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 40000);
+            let timer;
+            function resetTimeout() {
+                clearTimeout(timer);
+                timer = setTimeout(() => controller.abort(), 30000);
+            }
+            resetTimeout();
             try {
+                const offset = state.bytes;
                 const reply = await fetch(path, {
                     signal: controller.signal, credentials: "omit",
                     cache: attempt ? "reload" : "default",
+                    headers: offset ? {"Range": "bytes=" + offset + "-"} : {},
                 });
                 if (!reply.ok) throw new Error("HTTP " + reply.status);
-                const part = await reply.blob();
-                if (!part.size) throw new Error("文件为空");
-                return part;
+                resetTimeout();
+                if (reply.status === 206) {
+                    const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(reply.headers.get("Content-Range") || "");
+                    if (!range || Number(range[1]) !== offset || (state.total && Number(range[3]) !== state.total)) {
+                        state.chunks = [];
+                        state.bytes = state.total = 0;
+                        throw new Error("分段响应不匹配");
+                    }
+                    state.total = Number(range[3]);
+                } else {
+                    state.chunks = [];
+                    state.bytes = 0;
+                    state.total = Number(reply.headers.get("Content-Length")) || 0;
+                }
+                if (reply.body && typeof reply.body.getReader === "function") {
+                    const reader = reply.body.getReader();
+                    while (true) {
+                        const {done, value} = await reader.read();
+                        if (done) break;
+                        state.chunks.push(value);
+                        state.bytes += value.byteLength;
+                        resetTimeout();
+                        showProgress();
+                    }
+                } else {
+                    const part = await reply.blob();
+                    state.chunks.push(part);
+                    state.bytes += part.size;
+                }
+                if (!state.bytes || (state.total && state.bytes !== state.total)) {
+                    if (state.total && state.bytes > state.total) {
+                        state.chunks = [];
+                        state.bytes = state.total = 0;
+                    }
+                    throw new Error("文件未下载完整");
+                }
+                partial.delete(path);
+                return new Blob(state.chunks);
             } catch (error) {
+                if (state.total && state.bytes === state.total) {
+                    partial.delete(path);
+                    return new Blob(state.chunks);
+                }
                 reason = error.name === "AbortError" ? "下载超时" : error.message;
             } finally {
                 clearTimeout(timer);
@@ -38,21 +114,16 @@
     }
 
     async function fetchMissing(paths) {
+        activePaths = paths;
         const queue = paths.filter(path => !downloaded.has(path));
-        let completed = paths.length - queue.length;
         let failure;
-        function update() {
-            progressBar.value = 100 * completed / paths.length;
-            progressText.textContent = "正在加载校园副本 " + completed + "/" + paths.length;
-        }
-        update();
+        showProgress(true);
         async function work() {
             while (queue.length) {
                 const path = queue.shift();
                 try {
                     downloaded.set(path, await download(path));
-                    completed++;
-                    update();
+                    showProgress(true);
                 } catch (error) {
                     failure = failure || error;
                 }
